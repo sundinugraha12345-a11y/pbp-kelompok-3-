@@ -1,0 +1,32 @@
+x`{
+  "1": {
+    "id": 1,
+    "platNomor": "F 9999 SUK",
+    "jenisKendaraan": "Motor",
+    "jamMasuk": 10,
+    "jamKeluar": null,
+    "durasi": 0,
+    "totalBiaya": 0,
+    "status": "Parkir"
+  },
+  "2": {
+    "id": 2,
+    "platNomor": "F 1999 KON",
+    "jenisKendaraan": "Mobil",
+    "jamMasuk": 11,
+    "jamKeluar": null,
+    "durasi": 0,
+    "totalBiaya": 0,
+    "status": "Parkir"
+  },
+  "3": {
+    "id": 3,
+    "platNomor": "F 1888 L",
+    "jenisKendaraan": "Mobil",
+    "jamMasuk": 3,
+    "jamKeluar": null,
+    "durasi": 0,
+    "totalBiaya": 0,
+    "status": "Parkir"
+  }
+}
