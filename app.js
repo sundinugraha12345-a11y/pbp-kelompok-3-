@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const logging = require('./middleware/logging');
 const tarifController = require('./tarif/tarifController');
 const kendaraanController = require('./kendaraan/kendaraanController');
 const detailController = require('./detail_transaksi/detailController');
@@ -10,6 +11,7 @@ const PORT = 3000;
 
 app.use(cors());
 app.use(express.json());
+app.use(logging);
 
 app.use('/api/tarif', tarifController);
 app.use('/api/kendaraan', kendaraanController);
