@@ -1,6 +1,8 @@
 const express = require('express');
 const router = express.Router();
 const { db } = require('../utils/firebase');
+const auth= require('../middleware/auth');
+
 
 router.get('/', async (req, res) => {
   const snapshot = await db.collection('transaksi').get();

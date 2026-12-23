@@ -1,27 +1,41 @@
 const express = require('express');
 const router = express.Router();
 const { db } = require('../utils/firebase');
+const auth= require('../middleware/auth');
+
 
 router.get('/', async (req, res) => {
-  const snapshot = await db.collection('kendaraan').get();
-  const data = snapshot.docs.map(doc => ({ id_kendaraan: doc.id, ...doc.data() }));
-  res.json(data);
-});
+  try {
+    const snapshot = await db.collection('kendaraan').get();
+    const data = [];
 
-router.get('/cari', async (req, res) => {
-  const { plat } = req.query;
-  const snapshot = await db.collection('kendaraan').get();
-  const hasil = snapshot.docs.find(
-    doc => doc.data().plat_nomor.toUpperCase() === plat.toUpperCase()
-  );
-  if (!hasil) return res.status(404).json({ message: 'Kendaraan tidak ditemukan' });
-  res.json({ id_kendaraan: hasil.id, ...hasil.data() });
-});
+    for (const doc of snapshot.docs) {
+      const kendaraan = doc.data();
+      let jenis_kendaraan = null;
+      let tarif_per_jam = null;
 
-router.get('/:id', async (req, res) => {
-  const doc = await db.collection('kendaraan').doc(req.params.id).get();
-  if (!doc.exists) return res.status(404).json({ message: 'Kendaraan tidak ditemukan' });
-  res.json({ id_kendaraan: doc.id, ...doc.data() });
+      // Ambil detail dari koleksi 'tarif' berdasarkan id_tarif
+      if (kendaraan.id_tarif) {
+        const tarifDoc = await db.collection('tarif').doc(kendaraan.id_tarif).get();
+        if (tarifDoc.exists) {
+          const tarifData = tarifDoc.data();
+          jenis_kendaraan = tarifData.jenis_kendaraan || tarifData.jenis || null;
+          tarif_per_jam = tarifData.tarif_per_jam || tarifData.harga || tarifData.tarif || null;
+        }
+      }
+
+      data.push({
+        id_kendaraan: doc.id,
+        plat_nomor: kendaraan.plat_nomor,
+        jenis_kendaraan,
+        tarif_per_jam
+      });
+    }
+
+    res.json(data);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
 });
 
 router.post('/', async (req, res) => {
